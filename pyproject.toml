@@ -53,7 +53,7 @@ postgres = [
 ]
 # MCP server support.
 mcp = [
-    "mcp>=0.1.0",
+    "mcp>=0.1.0,<2",
 ]
 # Live OpenTelemetry span export. The dependency-free to_otlp() JSON path needs
 # none of this; only the live SDK exporter (export_otel / --otel) does.
