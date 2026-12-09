@@ -46,7 +46,10 @@ def query(store, question, config, save=True):
         "abstained": answer.strip().upper() == "ABSTAIN",
         "model_versions": versions,
         "generation_parameters": {"temperature": 0, "num_predict": 256},
-        "pipeline_version": "tesseracq-replay-v2-structured",
+        "generation_policy": config.generation_policy,
+        "pipeline_version": "tesseracq-replay-v3-grounded"
+        if config.generation_policy == "grounded-v3"
+        else "tesseracq-replay-v2-structured",
         "latency_ms": (time.perf_counter() - started) * 1000,
         "runtime": {
             package: importlib.metadata.version(package)
@@ -61,7 +64,14 @@ def query(store, question, config, save=True):
 
 def replay(store, run_id):
     historical = store.run(run_id)
-    config = Config(**historical["config"])
+    saved_config = dict(historical["config"])
+    if "generation_policy" not in saved_config:
+        if historical.get("pipeline_version") != "tesseracq-replay-v2-structured":
+            raise ValueError(
+                "historical generation policy is unknown; replay semantics cannot be verified"
+            )
+        saved_config["generation_policy"] = "structured-v2"
+    config = Config(**saved_config)
     if store.release(config.release)["digest"] != historical["release_digest"]:
         raise ValueError("historical release digest mismatch")
     if model_versions(config) != historical["model_versions"]:
@@ -74,6 +84,8 @@ def replay(store, run_id):
         "run": current,
         "same_chunks": current["chunks"] == historical["chunks"],
         "same_answer": current["answer"] == historical["answer"],
+        "generation_policy": config.generation_policy,
+        "generation_policy_drift": False,
     }
 
 

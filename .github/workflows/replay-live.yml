@@ -1,0 +1,63 @@
+name: Live Ollama benchmark
+
+on:
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-ollama:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.label.name == 'live-benchmark')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: pgvector/pgvector@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: replay
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      ollama:
+        image: ollama/ollama@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd
+        ports:
+          - 11434:11434
+    env:
+      RAG_REPLAY_DB: postgresql://postgres@localhost:5432/replay
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install replay dependencies
+        run: uv sync --extra replay
+      - name: Load the benchmark models
+        env:
+          OLLAMA_CONTAINER: ${{ job.services.ollama.id }}
+        run: |
+          curl --fail --silent --show-error --retry 10 --retry-connrefused http://localhost:11434/api/version
+          docker exec "$OLLAMA_CONTAINER" ollama pull all-minilm
+          docker exec "$OLLAMA_CONTAINER" ollama pull qwen2.5:1.5b
+          docker exec "$OLLAMA_CONTAINER" ollama list
+      - name: Run the unchanged 50-question live gate
+        run: |
+          uv run tesseracq-rag-replay benchmark --provider ollama \
+            --embedding-model all-minilm --generation-model qwen2.5:1.5b \
+            --output benchmark-ollama.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: replay-live-ollama-evidence
+          path: benchmark-ollama.json
+          if-no-files-found: ignore

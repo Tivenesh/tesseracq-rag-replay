@@ -24,9 +24,13 @@ def investigate(store, question, good, bad, expected, order=STAGES):
     if set(order) != set(STAGES) or len(order) != 3:
         raise ValueError("probe order must contain corpus, retrieval, prompt exactly once")
     # Model changes are not one of the supported counterfactual stages.
-    fixed = ("provider", "embedding_model", "generation_model", "base_url")
+    fixed = ("provider", "embedding_model", "generation_model", "base_url", "generation_policy")
     if any(getattr(good, key) != getattr(bad, key) for key in fixed):
-        return {"status": "inconclusive", "reason": "model/provider changed", "probes": []}
+        return {
+            "status": "inconclusive",
+            "reason": "model/provider/generation policy changed",
+            "probes": [],
+        }
 
     def execute(config):
         try:
