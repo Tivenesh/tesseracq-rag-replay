@@ -31,3 +31,6 @@ replay_demo_project/
 
 # OS
 .DS_Store
+
+# Local replay verification evidence
+benchmark-*-local.json

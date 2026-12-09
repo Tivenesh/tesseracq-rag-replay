@@ -34,6 +34,14 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Optional replay extension runs on Python 3.11+; the original package keeps 3.10 support.
+replay = [
+    "langchain-core>=1.0,<2; python_version >= '3.11'",
+    "langchain-ollama>=1.0,<2; python_version >= '3.11'",
+    "langgraph>=1.0,<2; python_version >= '3.11'",
+    "psycopg[binary]>=3.2,<4; python_version >= '3.11'",
+    "pgvector>=0.3,<1; python_version >= '3.11'",
+]
 # Local embeddings via sentence-transformers (pulls in torch). Kept optional so
 # the base install stays light for users on an API-based embedder.
 local = [
@@ -63,6 +71,7 @@ dev = [
 
 [project.scripts]
 rag-timetravel = "rag_timetravel.cli.main:app"
+tesseracq-rag-replay = "rag_timetravel.tesseracq.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/Ar-maan05/rag-timetravel"
