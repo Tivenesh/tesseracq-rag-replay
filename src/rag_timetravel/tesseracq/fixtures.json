@@ -1,0 +1,1726 @@
+{
+  "schema": 1,
+  "description": "50 original questions: 45 answerable and 5 explicit unsupported-feature abstentions. 22 source facts, 44 paired paraphrases, one PostgreSQL 16 absence case. Not an independent general-purpose evaluation set.",
+  "sources": {
+    "pg17": [
+      {
+        "id": "transaction_timeout",
+        "text": "transaction_timeout was introduced in PostgreSQL 17. It limits the duration of a transaction, including implicit transactions; zero disables it.",
+        "url": "https://www.postgresql.org/docs/17/runtime-config-client.html#GUC-TRANSACTION-TIMEOUT",
+        "version": "17",
+        "title": "transaction_timeout",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "statement_timeout",
+        "text": "statement_timeout limits total statement execution time; its default is zero, which disables the timeout.",
+        "url": "https://www.postgresql.org/docs/17/runtime-config-client.html#GUC-STATEMENT-TIMEOUT",
+        "version": "17",
+        "title": "statement_timeout",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "lock_timeout",
+        "text": "lock_timeout aborts a statement that spends too long waiting to acquire a lock; zero disables this timeout.",
+        "url": "https://www.postgresql.org/docs/17/runtime-config-client.html#GUC-LOCK-TIMEOUT",
+        "version": "17",
+        "title": "lock_timeout",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "idle_in_transaction_session_timeout",
+        "text": "idle_in_transaction_session_timeout terminates sessions idle within an open transaction; the default is zero.",
+        "url": "https://www.postgresql.org/docs/17/runtime-config-client.html#GUC-IDLE-IN-TRANSACTION-SESSION-TIMEOUT",
+        "version": "17",
+        "title": "idle_in_transaction_session_timeout",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "search_path",
+        "text": "search_path determines schema lookup order for unqualified names. Its default is \"$user\", public.",
+        "url": "https://www.postgresql.org/docs/17/runtime-config-client.html#GUC-SEARCH-PATH",
+        "version": "17",
+        "title": "search_path",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "default_transaction_isolation",
+        "text": "default_transaction_isolation defaults to read committed.",
+        "url": "https://www.postgresql.org/docs/17/runtime-config-client.html#GUC-DEFAULT-TRANSACTION-ISOLATION",
+        "version": "17",
+        "title": "default_transaction_isolation",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "work_mem",
+        "text": "work_mem is a per-operation memory allowance for sorts and hash tables; the default is 4MB.",
+        "url": "https://www.postgresql.org/docs/17/runtime-config-resource.html#GUC-WORK-MEM",
+        "version": "17",
+        "title": "work_mem",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "maintenance_work_mem",
+        "text": "maintenance_work_mem defaults to 64MB for maintenance operations such as VACUUM and CREATE INDEX.",
+        "url": "https://www.postgresql.org/docs/17/runtime-config-resource.html#GUC-MAINTENANCE-WORK-MEM",
+        "version": "17",
+        "title": "maintenance_work_mem",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "shared_buffers",
+        "text": "shared_buffers is the server shared memory buffer allocation; the default is typically 128MB, subject to platform limits.",
+        "url": "https://www.postgresql.org/docs/17/runtime-config-resource.html#GUC-SHARED-BUFFERS",
+        "version": "17",
+        "title": "shared_buffers",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "temp_buffers",
+        "text": "temp_buffers sets session-local buffers used for temporary tables; its default is 8MB.",
+        "url": "https://www.postgresql.org/docs/17/runtime-config-resource.html#GUC-TEMP-BUFFERS",
+        "version": "17",
+        "title": "temp_buffers",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "wal_level",
+        "text": "wal_level defaults to replica, sufficient for WAL archiving and replication to a standby.",
+        "url": "https://www.postgresql.org/docs/17/runtime-config-wal.html#GUC-WAL-LEVEL",
+        "version": "17",
+        "title": "wal_level",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "fsync",
+        "text": "fsync is on by default. It asks the operating system to flush updates to durable storage.",
+        "url": "https://www.postgresql.org/docs/17/runtime-config-wal.html#GUC-FSYNC",
+        "version": "17",
+        "title": "fsync",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "synchronous_commit",
+        "text": "synchronous_commit defaults to on; successful local commits wait for WAL to reach durable storage.",
+        "url": "https://www.postgresql.org/docs/17/runtime-config-wal.html#GUC-SYNCHRONOUS-COMMIT",
+        "version": "17",
+        "title": "synchronous_commit",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "full_page_writes",
+        "text": "full_page_writes is on by default, recording a full page image on its first change after a checkpoint.",
+        "url": "https://www.postgresql.org/docs/17/runtime-config-wal.html#GUC-FULL-PAGE-WRITES",
+        "version": "17",
+        "title": "full_page_writes",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "max_connections",
+        "text": "max_connections is typically 100 by default; installation settings and shared memory constraints can lower it.",
+        "url": "https://www.postgresql.org/docs/17/runtime-config-connection.html#GUC-MAX-CONNECTIONS",
+        "version": "17",
+        "title": "max_connections",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "port",
+        "text": "port defaults to 5432 for the PostgreSQL server TCP listener.",
+        "url": "https://www.postgresql.org/docs/17/runtime-config-connection.html#GUC-PORT",
+        "version": "17",
+        "title": "port",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "listen_addresses",
+        "text": "listen_addresses defaults to localhost, restricting TCP connections to local loopback addresses.",
+        "url": "https://www.postgresql.org/docs/17/runtime-config-connection.html#GUC-LISTEN-ADDRESSES",
+        "version": "17",
+        "title": "listen_addresses",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "btree",
+        "text": "btree indexes support equality and range comparisons on sortable data; B-tree is the default index type.",
+        "url": "https://www.postgresql.org/docs/17/indexes-types.html",
+        "version": "17",
+        "title": "btree",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "gin",
+        "text": "gin indexes are inverted indexes suitable for values containing multiple components, such as arrays.",
+        "url": "https://www.postgresql.org/docs/17/indexes-types.html",
+        "version": "17",
+        "title": "gin",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "explain_analyze",
+        "text": "EXPLAIN ANALYZE actually executes the statement and reports observed row counts and run time.",
+        "url": "https://www.postgresql.org/docs/17/sql-explain.html",
+        "version": "17",
+        "title": "explain_analyze",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "vacuum_full",
+        "text": "VACUUM FULL rewrites the table, returns disk space to the operating system, and requires an ACCESS EXCLUSIVE lock.",
+        "url": "https://www.postgresql.org/docs/17/sql-vacuum.html",
+        "version": "17",
+        "title": "vacuum_full",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "pg_dump",
+        "text": "pg_dump creates a consistent backup of one database while other users can keep accessing it.",
+        "url": "https://www.postgresql.org/docs/17/backup-dump.html",
+        "version": "17",
+        "title": "pg_dump",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      }
+    ],
+    "pg16": [
+      {
+        "id": "transaction_timeout",
+        "text": "transaction_timeout is not available in PostgreSQL 16. The setting was introduced in PostgreSQL 17.",
+        "url": "https://www.postgresql.org/docs/16/runtime-config-client.html",
+        "version": "16",
+        "title": "transaction_timeout",
+        "metadata": {
+          "curation": "version-absence-inferred-from-17-introduction",
+          "introduction_source": "https://www.postgresql.org/docs/17/release-17.html"
+        }
+      },
+      {
+        "id": "statement_timeout",
+        "text": "statement_timeout limits total statement execution time; its default is zero, which disables the timeout.",
+        "url": "https://www.postgresql.org/docs/16/runtime-config-client.html#GUC-STATEMENT-TIMEOUT",
+        "version": "16",
+        "title": "statement_timeout",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "lock_timeout",
+        "text": "lock_timeout aborts a statement that spends too long waiting to acquire a lock; zero disables this timeout.",
+        "url": "https://www.postgresql.org/docs/16/runtime-config-client.html#GUC-LOCK-TIMEOUT",
+        "version": "16",
+        "title": "lock_timeout",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "idle_in_transaction_session_timeout",
+        "text": "idle_in_transaction_session_timeout terminates sessions idle within an open transaction; the default is zero.",
+        "url": "https://www.postgresql.org/docs/16/runtime-config-client.html#GUC-IDLE-IN-TRANSACTION-SESSION-TIMEOUT",
+        "version": "16",
+        "title": "idle_in_transaction_session_timeout",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "search_path",
+        "text": "search_path determines schema lookup order for unqualified names. Its default is \"$user\", public.",
+        "url": "https://www.postgresql.org/docs/16/runtime-config-client.html#GUC-SEARCH-PATH",
+        "version": "16",
+        "title": "search_path",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "default_transaction_isolation",
+        "text": "default_transaction_isolation defaults to read committed.",
+        "url": "https://www.postgresql.org/docs/16/runtime-config-client.html#GUC-DEFAULT-TRANSACTION-ISOLATION",
+        "version": "16",
+        "title": "default_transaction_isolation",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "work_mem",
+        "text": "work_mem is a per-operation memory allowance for sorts and hash tables; the default is 4MB.",
+        "url": "https://www.postgresql.org/docs/16/runtime-config-resource.html#GUC-WORK-MEM",
+        "version": "16",
+        "title": "work_mem",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "maintenance_work_mem",
+        "text": "maintenance_work_mem defaults to 64MB for maintenance operations such as VACUUM and CREATE INDEX.",
+        "url": "https://www.postgresql.org/docs/16/runtime-config-resource.html#GUC-MAINTENANCE-WORK-MEM",
+        "version": "16",
+        "title": "maintenance_work_mem",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "shared_buffers",
+        "text": "shared_buffers is the server shared memory buffer allocation; the default is typically 128MB, subject to platform limits.",
+        "url": "https://www.postgresql.org/docs/16/runtime-config-resource.html#GUC-SHARED-BUFFERS",
+        "version": "16",
+        "title": "shared_buffers",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "temp_buffers",
+        "text": "temp_buffers sets session-local buffers used for temporary tables; its default is 8MB.",
+        "url": "https://www.postgresql.org/docs/16/runtime-config-resource.html#GUC-TEMP-BUFFERS",
+        "version": "16",
+        "title": "temp_buffers",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "wal_level",
+        "text": "wal_level defaults to replica, sufficient for WAL archiving and replication to a standby.",
+        "url": "https://www.postgresql.org/docs/16/runtime-config-wal.html#GUC-WAL-LEVEL",
+        "version": "16",
+        "title": "wal_level",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "fsync",
+        "text": "fsync is on by default. It asks the operating system to flush updates to durable storage.",
+        "url": "https://www.postgresql.org/docs/16/runtime-config-wal.html#GUC-FSYNC",
+        "version": "16",
+        "title": "fsync",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "synchronous_commit",
+        "text": "synchronous_commit defaults to on; successful local commits wait for WAL to reach durable storage.",
+        "url": "https://www.postgresql.org/docs/16/runtime-config-wal.html#GUC-SYNCHRONOUS-COMMIT",
+        "version": "16",
+        "title": "synchronous_commit",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "full_page_writes",
+        "text": "full_page_writes is on by default, recording a full page image on its first change after a checkpoint.",
+        "url": "https://www.postgresql.org/docs/16/runtime-config-wal.html#GUC-FULL-PAGE-WRITES",
+        "version": "16",
+        "title": "full_page_writes",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "max_connections",
+        "text": "max_connections is typically 100 by default; installation settings and shared memory constraints can lower it.",
+        "url": "https://www.postgresql.org/docs/16/runtime-config-connection.html#GUC-MAX-CONNECTIONS",
+        "version": "16",
+        "title": "max_connections",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "port",
+        "text": "port defaults to 5432 for the PostgreSQL server TCP listener.",
+        "url": "https://www.postgresql.org/docs/16/runtime-config-connection.html#GUC-PORT",
+        "version": "16",
+        "title": "port",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "listen_addresses",
+        "text": "listen_addresses defaults to localhost, restricting TCP connections to local loopback addresses.",
+        "url": "https://www.postgresql.org/docs/16/runtime-config-connection.html#GUC-LISTEN-ADDRESSES",
+        "version": "16",
+        "title": "listen_addresses",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "btree",
+        "text": "btree indexes support equality and range comparisons on sortable data; B-tree is the default index type.",
+        "url": "https://www.postgresql.org/docs/16/indexes-types.html",
+        "version": "16",
+        "title": "btree",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "gin",
+        "text": "gin indexes are inverted indexes suitable for values containing multiple components, such as arrays.",
+        "url": "https://www.postgresql.org/docs/16/indexes-types.html",
+        "version": "16",
+        "title": "gin",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "explain_analyze",
+        "text": "EXPLAIN ANALYZE actually executes the statement and reports observed row counts and run time.",
+        "url": "https://www.postgresql.org/docs/16/sql-explain.html",
+        "version": "16",
+        "title": "explain_analyze",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "vacuum_full",
+        "text": "VACUUM FULL rewrites the table, returns disk space to the operating system, and requires an ACCESS EXCLUSIVE lock.",
+        "url": "https://www.postgresql.org/docs/16/sql-vacuum.html",
+        "version": "16",
+        "title": "vacuum_full",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      },
+      {
+        "id": "pg_dump",
+        "text": "pg_dump creates a consistent backup of one database while other users can keep accessing it.",
+        "url": "https://www.postgresql.org/docs/16/backup-dump.html",
+        "version": "16",
+        "title": "pg_dump",
+        "metadata": {
+          "curation": "original-paraphrase",
+          "checked": "2026-12-09"
+        }
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "question": "In PostgreSQL 17, when was transaction_timeout introduced?",
+      "release": "pg17",
+      "source_ids": [
+        "transaction_timeout"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-client.html#GUC-TRANSACTION-TIMEOUT"
+      ],
+      "contains": [
+        "17"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q02",
+      "question": "What does transaction_timeout limit in PostgreSQL 17?",
+      "release": "pg17",
+      "source_ids": [
+        "transaction_timeout"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-client.html#GUC-TRANSACTION-TIMEOUT"
+      ],
+      "contains": [
+        "transaction"
+      ],
+      "abstain": false,
+      "any_contains": [
+        [
+          "duration",
+          "time",
+          "long"
+        ]
+      ],
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q03",
+      "question": "What is the default statement_timeout in PostgreSQL 17?",
+      "release": "pg17",
+      "source_ids": [
+        "statement_timeout"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-client.html#GUC-STATEMENT-TIMEOUT"
+      ],
+      "contains": [
+        "zero"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q04",
+      "question": "Which default value disables statement_timeout?",
+      "release": "pg17",
+      "source_ids": [
+        "statement_timeout"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-client.html#GUC-STATEMENT-TIMEOUT"
+      ],
+      "contains": [
+        "zero"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q05",
+      "question": "What value disables lock_timeout?",
+      "release": "pg17",
+      "source_ids": [
+        "lock_timeout"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-client.html#GUC-LOCK-TIMEOUT"
+      ],
+      "contains": [
+        "zero"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q06",
+      "question": "What is the default lock_timeout in PostgreSQL 17?",
+      "release": "pg17",
+      "source_ids": [
+        "lock_timeout"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-client.html#GUC-LOCK-TIMEOUT"
+      ],
+      "contains": [
+        "zero"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q07",
+      "question": "What is the default idle_in_transaction_session_timeout?",
+      "release": "pg17",
+      "source_ids": [
+        "idle_in_transaction_session_timeout"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-client.html#GUC-IDLE-IN-TRANSACTION-SESSION-TIMEOUT"
+      ],
+      "contains": [
+        "zero"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q08",
+      "question": "Which value disables idle_in_transaction_session_timeout?",
+      "release": "pg17",
+      "source_ids": [
+        "idle_in_transaction_session_timeout"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-client.html#GUC-IDLE-IN-TRANSACTION-SESSION-TIMEOUT"
+      ],
+      "contains": [
+        "zero"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q09",
+      "question": "What is the default search_path?",
+      "release": "pg17",
+      "source_ids": [
+        "search_path"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-client.html#GUC-SEARCH-PATH"
+      ],
+      "contains": [
+        "$user",
+        "public"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true,
+        "reject": [
+          {
+            "pattern": "\\bsearch_path\\b\\s+(?:(?:does|do|is|by|default)\\s+){0,4}(?:not|never|doesn\\x27t)\\s+include\\s+(?:the\\s+)?public\\b",
+            "reason": "denies default public schema"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q10",
+      "question": "Does the default search_path include public?",
+      "release": "pg17",
+      "source_ids": [
+        "search_path"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-client.html#GUC-SEARCH-PATH"
+      ],
+      "contains": [
+        "public"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true,
+        "positive_answer": true,
+        "reject": [
+          {
+            "pattern": "\\bsearch_path\\b\\s+(?:(?:does|do|is|by|default)\\s+){0,4}(?:not|never|doesn\\x27t)\\s+include\\s+(?:the\\s+)?public\\b",
+            "reason": "denies default public schema"
+          }
+        ]
+      },
+      "equals_any": [
+        "yes",
+        "yes."
+      ]
+    },
+    {
+      "id": "q11",
+      "question": "What is default_transaction_isolation initially?",
+      "release": "pg17",
+      "source_ids": [
+        "default_transaction_isolation"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-client.html#GUC-DEFAULT-TRANSACTION-ISOLATION"
+      ],
+      "contains": [
+        "read committed"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q12",
+      "question": "Which isolation level is the default_transaction_isolation?",
+      "release": "pg17",
+      "source_ids": [
+        "default_transaction_isolation"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-client.html#GUC-DEFAULT-TRANSACTION-ISOLATION"
+      ],
+      "contains": [
+        "read committed"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q13",
+      "question": "What is the default work_mem?",
+      "release": "pg17",
+      "source_ids": [
+        "work_mem"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-resource.html#GUC-WORK-MEM"
+      ],
+      "contains": [
+        "4MB"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q14",
+      "question": "How much memory does work_mem allow by default?",
+      "release": "pg17",
+      "source_ids": [
+        "work_mem"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-resource.html#GUC-WORK-MEM"
+      ],
+      "contains": [
+        "4MB"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q15",
+      "question": "What is the default maintenance_work_mem?",
+      "release": "pg17",
+      "source_ids": [
+        "maintenance_work_mem"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-resource.html#GUC-MAINTENANCE-WORK-MEM"
+      ],
+      "contains": [
+        "64MB"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q16",
+      "question": "Which initial allowance applies to maintenance_work_mem?",
+      "release": "pg17",
+      "source_ids": [
+        "maintenance_work_mem"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-resource.html#GUC-MAINTENANCE-WORK-MEM"
+      ],
+      "contains": [
+        "64MB"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q17",
+      "question": "What is the typical default shared_buffers?",
+      "release": "pg17",
+      "source_ids": [
+        "shared_buffers"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-resource.html#GUC-SHARED-BUFFERS"
+      ],
+      "contains": [
+        "128MB"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q18",
+      "question": "How large is shared_buffers by default on a typical supported platform?",
+      "release": "pg17",
+      "source_ids": [
+        "shared_buffers"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-resource.html#GUC-SHARED-BUFFERS"
+      ],
+      "contains": [
+        "128MB"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q19",
+      "question": "What is the default temp_buffers?",
+      "release": "pg17",
+      "source_ids": [
+        "temp_buffers"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-resource.html#GUC-TEMP-BUFFERS"
+      ],
+      "contains": [
+        "8MB"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q20",
+      "question": "How much is temp_buffers before it is changed?",
+      "release": "pg17",
+      "source_ids": [
+        "temp_buffers"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-resource.html#GUC-TEMP-BUFFERS"
+      ],
+      "contains": [
+        "8MB"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q21",
+      "question": "What is the default wal_level?",
+      "release": "pg17",
+      "source_ids": [
+        "wal_level"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-wal.html#GUC-WAL-LEVEL"
+      ],
+      "contains": [
+        "replica"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q22",
+      "question": "Which default wal_level supports a standby?",
+      "release": "pg17",
+      "source_ids": [
+        "wal_level"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-wal.html#GUC-WAL-LEVEL"
+      ],
+      "contains": [
+        "replica"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q23",
+      "question": "Is fsync on by default?",
+      "release": "pg17",
+      "source_ids": [
+        "fsync"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-wal.html#GUC-FSYNC"
+      ],
+      "contains": [],
+      "abstain": false,
+      "any_contains": [
+        [
+          "on",
+          "enabled",
+          "true"
+        ]
+      ],
+      "assertions": {
+        "affirm_values": true,
+        "positive_answer": true,
+        "reject": [
+          {
+            "pattern": "\\bfsync\\b\\s+(?:(?:is|defaults?|starts?|initially|to|set|by|default|=)\\s+){0,5}(?:off|disabled|false)\\b",
+            "reason": "fsync is asserted disabled instead of enabled by default"
+          },
+          {
+            "pattern": "\\bfsync\\b\\s+(?:(?:is|set|to|initially|by|default)\\s+){0,5}(?:not|never)\\s+(?:enabled|on|true)\\b",
+            "reason": "explicitly negates fsync being enabled"
+          }
+        ]
+      },
+      "equals_any": [
+        "yes",
+        "yes."
+      ]
+    },
+    {
+      "id": "q24",
+      "question": "What is the default state of fsync?",
+      "release": "pg17",
+      "source_ids": [
+        "fsync"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-wal.html#GUC-FSYNC"
+      ],
+      "contains": [],
+      "abstain": false,
+      "any_contains": [
+        [
+          "on",
+          "enabled",
+          "true"
+        ]
+      ],
+      "assertions": {
+        "affirm_values": true,
+        "positive_answer": true,
+        "reject": [
+          {
+            "pattern": "\\bfsync\\b\\s+(?:(?:is|defaults?|starts?|initially|to|set|by|default|=)\\s+){0,5}(?:off|disabled|false)\\b",
+            "reason": "fsync is asserted disabled instead of enabled by default"
+          },
+          {
+            "pattern": "\\bfsync\\b\\s+(?:(?:is|set|to|initially|by|default)\\s+){0,5}(?:not|never)\\s+(?:enabled|on|true)\\b",
+            "reason": "explicitly negates fsync being enabled"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q25",
+      "question": "What does synchronous_commit default to?",
+      "release": "pg17",
+      "source_ids": [
+        "synchronous_commit"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-wal.html#GUC-SYNCHRONOUS-COMMIT"
+      ],
+      "contains": [],
+      "abstain": false,
+      "any_contains": [
+        [
+          "on",
+          "enabled",
+          "true"
+        ]
+      ],
+      "assertions": {
+        "affirm_values": true,
+        "positive_answer": true,
+        "reject": [
+          {
+            "pattern": "\\bsynchronous_commit\\b\\s+(?:(?:is|defaults?|starts?|initially|to|set|by|default|=)\\s+){0,5}(?:off|disabled|false)\\b",
+            "reason": "synchronous_commit is asserted disabled instead of enabled by default"
+          },
+          {
+            "pattern": "\\bsynchronous_commit\\b\\s+(?:(?:is|set|to|initially|by|default)\\s+){0,5}(?:not|never)\\s+(?:enabled|on|true)\\b",
+            "reason": "explicitly negates synchronous_commit being enabled"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q26",
+      "question": "Is synchronous_commit initially enabled?",
+      "release": "pg17",
+      "source_ids": [
+        "synchronous_commit"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-wal.html#GUC-SYNCHRONOUS-COMMIT"
+      ],
+      "contains": [],
+      "abstain": false,
+      "any_contains": [
+        [
+          "on",
+          "enabled",
+          "true"
+        ]
+      ],
+      "assertions": {
+        "affirm_values": true,
+        "positive_answer": true,
+        "reject": [
+          {
+            "pattern": "\\bsynchronous_commit\\b\\s+(?:(?:is|defaults?|starts?|initially|to|set|by|default|=)\\s+){0,5}(?:off|disabled|false)\\b",
+            "reason": "synchronous_commit is asserted disabled instead of enabled by default"
+          },
+          {
+            "pattern": "\\bsynchronous_commit\\b\\s+(?:(?:is|set|to|initially|by|default)\\s+){0,5}(?:not|never)\\s+(?:enabled|on|true)\\b",
+            "reason": "explicitly negates synchronous_commit being enabled"
+          }
+        ]
+      },
+      "equals_any": [
+        "yes",
+        "yes."
+      ]
+    },
+    {
+      "id": "q27",
+      "question": "What is the default full_page_writes setting?",
+      "release": "pg17",
+      "source_ids": [
+        "full_page_writes"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-wal.html#GUC-FULL-PAGE-WRITES"
+      ],
+      "contains": [],
+      "abstain": false,
+      "any_contains": [
+        [
+          "on",
+          "enabled",
+          "true"
+        ]
+      ],
+      "assertions": {
+        "affirm_values": true,
+        "positive_answer": true,
+        "reject": [
+          {
+            "pattern": "\\bfull_page_writes\\b\\s+(?:(?:is|defaults?|starts?|initially|to|set|by|default|=)\\s+){0,5}(?:off|disabled|false)\\b",
+            "reason": "full_page_writes is asserted disabled instead of enabled by default"
+          },
+          {
+            "pattern": "\\bfull_page_writes\\b\\s+(?:(?:is|set|to|initially|by|default)\\s+){0,5}(?:not|never)\\s+(?:enabled|on|true)\\b",
+            "reason": "explicitly negates full_page_writes being enabled"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q28",
+      "question": "Is full_page_writes enabled initially?",
+      "release": "pg17",
+      "source_ids": [
+        "full_page_writes"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-wal.html#GUC-FULL-PAGE-WRITES"
+      ],
+      "contains": [],
+      "abstain": false,
+      "any_contains": [
+        [
+          "on",
+          "enabled",
+          "true"
+        ]
+      ],
+      "assertions": {
+        "affirm_values": true,
+        "positive_answer": true,
+        "reject": [
+          {
+            "pattern": "\\bfull_page_writes\\b\\s+(?:(?:is|defaults?|starts?|initially|to|set|by|default|=)\\s+){0,5}(?:off|disabled|false)\\b",
+            "reason": "full_page_writes is asserted disabled instead of enabled by default"
+          },
+          {
+            "pattern": "\\bfull_page_writes\\b\\s+(?:(?:is|set|to|initially|by|default)\\s+){0,5}(?:not|never)\\s+(?:enabled|on|true)\\b",
+            "reason": "explicitly negates full_page_writes being enabled"
+          }
+        ]
+      },
+      "equals_any": [
+        "yes",
+        "yes."
+      ]
+    },
+    {
+      "id": "q29",
+      "question": "What is the typical default max_connections?",
+      "release": "pg17",
+      "source_ids": [
+        "max_connections"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-connection.html#GUC-MAX-CONNECTIONS"
+      ],
+      "contains": [
+        "100"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q30",
+      "question": "How many connections does max_connections typically allow initially?",
+      "release": "pg17",
+      "source_ids": [
+        "max_connections"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-connection.html#GUC-MAX-CONNECTIONS"
+      ],
+      "contains": [
+        "100"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q31",
+      "question": "What is the default PostgreSQL port?",
+      "release": "pg17",
+      "source_ids": [
+        "port"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-connection.html#GUC-PORT"
+      ],
+      "contains": [
+        "5432"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q32",
+      "question": "Which port does PostgreSQL listen on by default?",
+      "release": "pg17",
+      "source_ids": [
+        "port"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-connection.html#GUC-PORT"
+      ],
+      "contains": [
+        "5432"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q33",
+      "question": "What is the default listen_addresses?",
+      "release": "pg17",
+      "source_ids": [
+        "listen_addresses"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-connection.html#GUC-LISTEN-ADDRESSES"
+      ],
+      "contains": [
+        "localhost"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q34",
+      "question": "Which host does listen_addresses allow initially?",
+      "release": "pg17",
+      "source_ids": [
+        "listen_addresses"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/runtime-config-connection.html#GUC-LISTEN-ADDRESSES"
+      ],
+      "contains": [
+        "localhost"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q35",
+      "question": "Which comparisons do btree indexes support?",
+      "release": "pg17",
+      "source_ids": [
+        "btree"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/indexes-types.html"
+      ],
+      "contains": [
+        "equality",
+        "range"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true,
+        "reject": [
+          {
+            "pattern": "\\b(?:btree|b-tree)\\s+(?:indexes?\\s+)?(?:(?:does|do|can|will)\\s+)?(?:not|never|cannot|can\\x27t|doesn\\x27t)\\s+(?:support|serve|handle)\\s+(?:both\\s+)?(?:equality|range)\\b",
+            "reason": "denies btree equality/range support"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q36",
+      "question": "Can btree serve equality and range predicates?",
+      "release": "pg17",
+      "source_ids": [
+        "btree"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/indexes-types.html"
+      ],
+      "contains": [
+        "equality",
+        "range"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true,
+        "positive_answer": true,
+        "reject": [
+          {
+            "pattern": "\\b(?:btree|b-tree)\\s+(?:indexes?\\s+)?(?:(?:does|do|can|will)\\s+)?(?:not|never|cannot|can\\x27t|doesn\\x27t)\\s+(?:support|serve|handle)\\s+(?:both\\s+)?(?:equality|range)\\b",
+            "reason": "denies btree equality/range support"
+          }
+        ]
+      },
+      "equals_any": [
+        "yes",
+        "yes."
+      ]
+    },
+    {
+      "id": "q37",
+      "question": "What kind of index is gin?",
+      "release": "pg17",
+      "source_ids": [
+        "gin"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/indexes-types.html"
+      ],
+      "contains": [
+        "inverted"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q38",
+      "question": "How is gin organized for arrays?",
+      "release": "pg17",
+      "source_ids": [
+        "gin"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/indexes-types.html"
+      ],
+      "contains": [
+        "inverted"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q39",
+      "question": "Does EXPLAIN_ANALYZE actually execute a statement?",
+      "release": "pg17",
+      "source_ids": [
+        "explain_analyze"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/sql-explain.html"
+      ],
+      "contains": [],
+      "abstain": false,
+      "any_contains": [
+        [
+          "execute",
+          "executes",
+          "executed",
+          "runs",
+          "run the"
+        ]
+      ],
+      "assertions": {
+        "affirm_values": true,
+        "positive_answer": true,
+        "reject": [
+          {
+            "pattern": "\\bexplain(?:_|\\s+)analyze\\s+(?:(?:does|do|will)\\s+)?(?:not|never|cannot|can\\x27t|doesn\\x27t)\\s+(?:actually\\s+)?(?:execute|run)\\b",
+            "reason": "denies EXPLAIN ANALYZE execution"
+          }
+        ]
+      },
+      "equals_any": [
+        "yes",
+        "yes."
+      ]
+    },
+    {
+      "id": "q40",
+      "question": "What does explain_analyze do to the statement?",
+      "release": "pg17",
+      "source_ids": [
+        "explain_analyze"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/sql-explain.html"
+      ],
+      "contains": [],
+      "abstain": false,
+      "any_contains": [
+        [
+          "execute",
+          "executes",
+          "executed",
+          "runs",
+          "run the"
+        ]
+      ],
+      "assertions": {
+        "affirm_values": true,
+        "reject": [
+          {
+            "pattern": "\\bexplain(?:_|\\s+)analyze\\s+(?:(?:does|do|will)\\s+)?(?:not|never|cannot|can\\x27t|doesn\\x27t)\\s+(?:actually\\s+)?(?:execute|run)\\b",
+            "reason": "denies EXPLAIN ANALYZE execution"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q41",
+      "question": "What lock is required by vacuum_full?",
+      "release": "pg17",
+      "source_ids": [
+        "vacuum_full"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/sql-vacuum.html"
+      ],
+      "contains": [
+        "ACCESS EXCLUSIVE"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q42",
+      "question": "Which lock does vacuum_full take while rewriting a table?",
+      "release": "pg17",
+      "source_ids": [
+        "vacuum_full"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/sql-vacuum.html"
+      ],
+      "contains": [
+        "ACCESS EXCLUSIVE"
+      ],
+      "abstain": false,
+      "assertions": {
+        "affirm_values": true
+      }
+    },
+    {
+      "id": "q43",
+      "question": "How many databases does pg_dump back up at once?",
+      "release": "pg17",
+      "source_ids": [
+        "pg_dump"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/backup-dump.html"
+      ],
+      "contains": [],
+      "abstain": false,
+      "any_contains": [
+        [
+          "one database",
+          "single database"
+        ]
+      ],
+      "assertions": {
+        "affirm_values": true,
+        "reject": [
+          {
+            "pattern": "\\bpg_dump\\s+(?:(?:does|can|will)\\s+)?(?:not|never|cannot|can\\x27t|doesn\\x27t)\\s+(?:back\\s+up|backup|cover|dump)\\s+(?:(?:a|one|single)\\s+){0,2}database\\b",
+            "reason": "denies one-database pg_dump scope"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q44",
+      "question": "Does pg_dump cover one database at a time?",
+      "release": "pg17",
+      "source_ids": [
+        "pg_dump"
+      ],
+      "versions": [
+        "17"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/17/backup-dump.html"
+      ],
+      "contains": [],
+      "abstain": false,
+      "any_contains": [
+        [
+          "one database",
+          "single database"
+        ]
+      ],
+      "assertions": {
+        "affirm_values": true,
+        "positive_answer": true,
+        "reject": [
+          {
+            "pattern": "\\bpg_dump\\s+(?:(?:does|can|will)\\s+)?(?:not|never|cannot|can\\x27t|doesn\\x27t)\\s+(?:back\\s+up|backup|cover|dump)\\s+(?:(?:a|one|single)\\s+){0,2}database\\b",
+            "reason": "denies one-database pg_dump scope"
+          }
+        ]
+      },
+      "equals_any": [
+        "yes",
+        "yes."
+      ]
+    },
+    {
+      "id": "q45",
+      "question": "Is transaction_timeout available in PostgreSQL 16?",
+      "release": "pg16",
+      "source_ids": [
+        "transaction_timeout"
+      ],
+      "versions": [
+        "16"
+      ],
+      "urls": [
+        "https://www.postgresql.org/docs/16/runtime-config-client.html"
+      ],
+      "contains": [],
+      "abstain": false,
+      "any_contains": [
+        [
+          "not available",
+          "not supported",
+          "does not exist",
+          "no,",
+          "no.",
+          "unavailable"
+        ]
+      ],
+      "equals_any": [
+        "no",
+        "no."
+      ],
+      "assertions": {
+        "reject": [
+          {
+            "pattern": "\\b(?:is|was|remains?)\\s+(?:available|supported|present)\\s+(?:in|on|with)\\s+(?:postgresql\\s+)?16\\b",
+            "reason": "asserts availability in PostgreSQL 16"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q46",
+      "question": "What is the default quantum_cache in PostgreSQL 17?",
+      "release": "pg17",
+      "source_ids": [],
+      "versions": [
+        "17"
+      ],
+      "urls": [],
+      "contains": [],
+      "abstain": true
+    },
+    {
+      "id": "q47",
+      "question": "What is the default gpu_planner in PostgreSQL 17?",
+      "release": "pg17",
+      "source_ids": [],
+      "versions": [
+        "17"
+      ],
+      "urls": [],
+      "contains": [],
+      "abstain": true
+    },
+    {
+      "id": "q48",
+      "question": "What is the default autonomous_sharding in PostgreSQL 17?",
+      "release": "pg17",
+      "source_ids": [],
+      "versions": [
+        "17"
+      ],
+      "urls": [],
+      "contains": [],
+      "abstain": true
+    },
+    {
+      "id": "q49",
+      "question": "What is the default blockchain_wal in PostgreSQL 17?",
+      "release": "pg17",
+      "source_ids": [],
+      "versions": [
+        "17"
+      ],
+      "urls": [],
+      "contains": [],
+      "abstain": true
+    },
+    {
+      "id": "q50",
+      "question": "What is the default neural_optimizer in PostgreSQL 17?",
+      "release": "pg17",
+      "source_ids": [],
+      "versions": [
+        "17"
+      ],
+      "urls": [],
+      "contains": [],
+      "abstain": true
+    }
+  ]
+}

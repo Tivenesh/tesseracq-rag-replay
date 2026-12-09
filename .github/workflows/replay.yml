@@ -1,0 +1,56 @@
+name: Tesseracq replay gate
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pgvector-replay:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: replay
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      RAG_REPLAY_DB: postgresql://postgres@localhost:5432/replay
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install replay and test dependencies
+        run: uv sync --extra replay --extra dev
+      - name: Lint and format
+        run: |
+          uv run ruff check src/rag_timetravel/tesseracq tests/test_tesseracq_replay.py
+          uv run ruff format --check src/rag_timetravel/tesseracq tests/test_tesseracq_replay.py
+      - name: Preserve upstream behavior and exercise real pgvector
+        run: uv run pytest -q -m "not slow"
+      - name: Model-free 50-question CI gate
+        run: uv run tesseracq-rag-replay benchmark --output benchmark-fixture.json
+      - name: Prove wrong-version citations fail the gate
+        shell: bash
+        run: |
+          set +e
+          uv run tesseracq-rag-replay benchmark --negative-version --output benchmark-negative.json
+          code=$?
+          set -e
+          test "$code" -eq 1
+          uv run python -c "import json; r=json.load(open('benchmark-negative.json')); assert all(m['metrics']['wrong_version_citations'] > 0 for m in r['modes'].values())"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: replay-model-free-evidence
+          path: benchmark-*.json
